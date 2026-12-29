@@ -13,6 +13,7 @@
  */
 import { esc, KIDDINGS_LABEL } from './chrome.js';
 import { smallImg, goatHref } from './goats.js';
+import { coatGenes, gmcHref } from './coat-genes.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
@@ -163,6 +164,9 @@ export function breedingCard(row, goatsById) {
     ? `<a href="${esc(goatHref(sire))}" style="text-decoration:none;color:inherit">${esc(row.sire_name)}</a>`
     : esc(row.sire_name);
   const pedigree = pedigreeLink(row.sire_reg || (sire && sire.reg), row.dam_reg || (doe && doe.reg));
+  const colours = doe && sire && row.status !== 'kidded' && coatGenes(doe).options && coatGenes(sire).options
+    ? `<div class="to"><a class="link-u" href="${esc(gmcHref({ buck: sire.id, doe: doe.id }))}">Possible coats</a></div>`
+    : '';
   const kidded = row.status === 'kidded'
     ? `<div class="to">Kidded${row.outcome ? ': <strong>' + esc(row.outcome) + '</strong>' : ''}</div>`
     : '';
@@ -176,7 +180,7 @@ export function breedingCard(row, goatsById) {
             <span class="chip">${esc(row.freshening)}</span>` : ''}
           </div>
           <div class="to">bred to <strong>${buck}</strong></div>
-          ${kidded}
+          ${kidded}${colours}
         </div>
       </div>
       <div class="go">${pedigree ? `<a class="btn ghost" href="${esc(pedigree)}" target="_blank" rel="noopener">Pedigree</a>` : ''}</div>

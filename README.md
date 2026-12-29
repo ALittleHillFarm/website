@@ -107,3 +107,7 @@ cd store && npx wrangler d1 export alhf-store --remote --table=goats --output=..
 
 Add `?embed=1` to any page to hide the header and footer (links keep the
 flag, and the page posts its height to a parent frame).
+
+## Goat of Many Colors
+
+`/goat-of-many-colors.html` shows the coat patterns a pairing from the herd could throw. The herd comes from the `goats` table, so a new goat appears once it is set to Shown and its colour (or both "Coat gene" boxes) is filled in under Goats in the admin. `site/coat-genes.js` holds the family reasoning and the rules for reading a colour; `assets/gmc/` holds the genetics model, the page script and the AI-made example portraits. It started as the separate project at github.com/ALittleHillFarm/gmc.

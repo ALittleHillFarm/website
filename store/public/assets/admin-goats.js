@@ -158,6 +158,9 @@
   }
 
   // ---- editor ---------------------------------------------------------------
+  var COAT_GENES = [['', 'Estimate from colour'], ['black', 'Black'], ['gold', 'Gold'], ['buckskin', 'Buckskin'],
+    ['swiss', 'Swiss'], ['chamoisee', 'Chamoisée'], ['cou-blanc', 'Cou blanc']];
+
   function field(label, path, opts) {
     opts = opts || {};
     var v = getPath(state.editing, path);
@@ -261,6 +264,9 @@
         field('ADGA number', 'data.reg', { max: 20, placeholder: 'e.g. D002247356' }) +
         field('Alpha s1 casein', 'data.alpha_s1_casein', { max: 12, placeholder: 'e.g. A/B' }) +
         field('Colour & markings', 'data.colour', { max: 120 }) +
+        field('Coat gene 1', 'data.coat_gene_1', { type: 'select', options: COAT_GENES,
+          hint: 'For the Goat of Many Colors page. Set both only if you know them, and make sure they match the coat you see; otherwise leave both to be estimated.' }) +
+        field('Coat gene 2', 'data.coat_gene_2', { type: 'select', options: COAT_GENES }) +
         field('Height', 'data.height', { max: 40 }) +
         field('DNA on file with ADGA', 'data.dna_on_file', { type: 'checkbox' }) +
       '</div></fieldset>' +

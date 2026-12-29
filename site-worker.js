@@ -35,14 +35,15 @@ import {
   loadBreeding, breedingCards, scheduleYear, kiddingsLabel, loadKiddingsLabel,
   currentKiddings, kiddingsDueLabel, kiddingsTiles, withScheduleFacts,
 } from './site/breeding.js';
+import { herdData } from './site/coat-genes.js';
 
 // Pages whose herd sections come from the database.
 const HERD_PAGES = new Set(['/index.html', '/does.html', '/bucks.html']);
 // Pages that read the breeding schedule: the breeding page itself, the home
 // page's kiddings block, and the bucks' "Breeding to <year>" rows.
-const SCHEDULE_PAGES = new Set(['/index.html', '/breeding.html', '/bucks.html']);
+const SCHEDULE_PAGES = new Set(['/index.html', '/breeding.html', '/bucks.html', '/goat-of-many-colors.html']);
 // Static pages listed in the sitemap, most important first.
-const SITEMAP_PAGES = ['/', '/does.html', '/bucks.html', '/breeding.html', '/guide.html', '/about.html'];
+const SITEMAP_PAGES = ['/', '/does.html', '/bucks.html', '/breeding.html', '/goat-of-many-colors.html', '/guide.html', '/about.html'];
 
 export default {
   async fetch(request, env) {
@@ -154,6 +155,16 @@ async function decorate(res, url, env, assetPath) {
   const kiddings = schedule ? kiddingsLabel(scheduleYear(schedule)) : await loadKiddingsLabel(env);
   const current = path === '/index.html' && schedule ? currentKiddings(schedule) : null;
 
+  // Goat of Many Colors: the pairing tool gets the herd as JSON in the page.
+  let gmc = null;
+  if (path === '/goat-of-many-colors.html') {
+    try {
+      gmc = herdData(await loadGoats(env), schedule);
+    } catch (err) {
+      console.error('goats table unavailable for the pairing tool: ' + err);
+    }
+  }
+
   const does = herd ? herd.filter((g) => g.template === 'doe') : [];
   // Each buck's "Breeding to <year>" row comes from the schedule, not from typed facts.
   const bucks = herd ? herd.filter((g) => g.template === 'buck').map((g) => withScheduleFacts(g, schedule, herd)) : [];
@@ -235,6 +246,12 @@ async function decorate(res, url, env, assetPath) {
       .on('[data-breedings="home"]', {
         element(e) { e.setInnerContent(kiddingsTiles(current.rows, herd || []), { html: true }); },
       });
+  }
+
+  if (gmc) {
+    // "<" escaped so nothing a goat record holds can close the script element.
+    const json = JSON.stringify(gmc).replace(/</g, '\\u003c');
+    rewriter.on('#gmc-herd', { element(e) { e.setInnerContent(json, { html: true }); } });
   }
 
   if (breeding) {

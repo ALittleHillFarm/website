@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goat of Many Colors — A Little Hill Farm</title>
+<meta name="description" content="Pick a buck and a doe from our herd and see the coat patterns their kids could have.">
+<meta name="share-image" content="/assets/og/breeding.jpg">
+<meta name="nav-section" content="/breeding.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/gmc/gmc.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-chrome></header>
+
+<main id="main" class="wrap gmc">
+  <header class="page-head">
+    <p class="eyebrow">Kidding season</p>
+    <h1 class="serif">Goat of Many Colors</h1>
+    <p class="lede">Pick a buck and a doe from our herd to see the coat patterns their kids could have. These are estimates, not promises.</p>
+  </header>
+
+  <noscript><p class="lede">This page needs JavaScript. You can still see our <a href="/does.html">does</a> and <a href="/bucks.html">bucks</a>.</p></noscript>
+  <p class="lede" id="gmc-empty" hidden>The pairing tool is not available right now. You can still see our <a href="/does.html">does</a> and <a href="/bucks.html">bucks</a>.</p>
+
+  <div id="gmc-app" hidden>
+    <div class="gmc-pickers">
+      <button type="button" class="gmc-pick" data-pick="buck" aria-haspopup="dialog"></button>
+      <span class="gmc-cross" aria-hidden="true">×</span>
+      <button type="button" class="gmc-pick" data-pick="doe" aria-haspopup="dialog"></button>
+    </div>
+    <p class="gmc-shuffle"><button type="button" class="link-u gmc-link" data-action="shuffle">Try another pair</button></p>
+    <p class="gmc-warning" hidden>One of these goats appears to be the other’s parent.</p>
+
+    <div class="rule-head"><h2 class="serif">Possible coats</h2><span class="rule"></span></div>
+    <div class="gmc-map" aria-describedby="gmc-ai-note"></div>
+    <p class="gmc-ai" id="gmc-ai-note"><strong>These kid pictures are AI-made examples, not our goats.</strong> Real kids vary, especially in white markings.</p>
+    <ul class="gmc-odds"></ul>
+    <p class="gmc-ai gmc-assumed" hidden></p>
+
+    <details class="gmc-how">
+      <summary>How we work this out</summary>
+      <div class="gmc-parents-notes"></div>
+      <p>A kid gets one of each parent’s two copies of the coat pattern gene (called Agouti), and each copy has an even chance of being passed on. Gold covers every other pattern. Black shows only when a kid gets two black copies. When a kid gets two different patterns, the light areas of both show, so the result can look lighter than either.</p>
+      <p>The farm records the coat you can see, not the genes, and a coat cannot show a hidden copy. So a goat’s second copy is often our best guess.</p>
+      <p>Other things change how a real kid looks and are not counted here: white spotting (which can hide the pattern underneath), moonspots, roaning, shade, a chocolate gene that turns black areas brown, and rarer patterns. A gold-looking goat can also owe the colour to a different gene.</p>
+      <p><a href="https://aabmgs.org.au/nigerian-dwarf-goat-colour-pattern-genetics/" target="_blank" rel="noopener">Nigerian Dwarf colour pattern genetics ↗</a></p>
+    </details>
+    <p class="gmc-back"><a class="link-u" href="/breeding.html">See the kidding schedule</a></p>
+  </div>
+
+  <p class="gmc-status" role="status"></p>
+  <dialog class="gmc-dialog" aria-labelledby="gmc-dialog-title"></dialog>
+</main>
+
+<footer class="site-footer" data-chrome></footer>
+
+<script type="application/json" id="gmc-herd"></script>
+<script type="module" src="assets/gmc/app.js"></script>
+</body>
+</html>

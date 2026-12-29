@@ -15,6 +15,7 @@
  *   registry  ADGA data harvested from genetics.adga.org, or NULL
  */
 import { esc } from './chrome.js';
+import { coatGenes, gmcHref } from './coat-genes.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
@@ -52,6 +53,8 @@ export function normalize(row) {
     reg: d.reg || '',
     alpha_s1_casein: d.alpha_s1_casein || '',
     colour: d.colour || '',
+    coat_gene_1: d.coat_gene_1 || '',
+    coat_gene_2: d.coat_gene_2 || '',
     height: d.height || '',
     dna_on_file: !!d.dna_on_file,
     badge: d.badge || '',
@@ -192,6 +195,12 @@ function secFacts(g) {
   return cells ? `  <section class="fact-strip">${cells}</section>\n\n` : '';
 }
 
+function secColours(g) {
+  if (!coatGenes(g).options) return '';
+  const href = gmcHref({ [g.template]: g.id });
+  return `  <p class="wrap" style="margin-top:18px"><a class="link-u" href="${esc(href)}">See possible kid coats</a></p>\n\n`;
+}
+
 function secGallery(g) {
   // No loading="lazy" anywhere on these pages. The .shot/.stack wrappers give
   // images no intrinsic height until they decode, so a lazy image sits at 0px,
@@ -317,7 +326,7 @@ function secExtra(g) {
 export function goatPageBody(g) {
   // Bucks carry no production record of their own; the gallery stands alone.
   const right = g.template === 'doe' ? secProduction(g) : '';
-  return secHero(g) + secFacts(g) + secSplit(secGallery(g), right) +
+  return secHero(g) + secFacts(g) + secColours(g) + secSplit(secGallery(g), right) +
     secPedigree(g) + secParents(g) + secExtra(g) + '</div>\n';
 }
 

@@ -1825,6 +1825,8 @@ function cleanPhoto(p) {
   return out;
 }
 
+const COAT_GENES = ['black', 'gold', 'buckskin', 'swiss', 'chamoisee', 'cou-blanc'];
+
 function cleanGoatData(d, previous) {
   if (!d || typeof d !== 'object') throw new BadRequest('missing goat data');
   const name = cleanText(d.name, 60);
@@ -1851,6 +1853,9 @@ function cleanGoatData(d, previous) {
     reg: cleanText(d.reg, 20).toUpperCase(),
     alpha_s1_casein: cleanText(d.alpha_s1_casein, 12).toUpperCase(),
     colour: cleanText(d.colour, 120),
+    // Coat pattern genes for the Goat of Many Colors page; blank = read from the colour.
+    coat_gene_1: COAT_GENES.includes(d.coat_gene_1) ? d.coat_gene_1 : '',
+    coat_gene_2: COAT_GENES.includes(d.coat_gene_2) ? d.coat_gene_2 : '',
     height: cleanText(d.height, 40),
     dna_on_file: !!d.dna_on_file,
     badge: cleanText(d.badge, 80),

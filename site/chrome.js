@@ -78,6 +78,7 @@ export function footerInner(kiddings = KIDDINGS_LABEL) {
         <li><a href="/does.html">Does</a></li>
         <li><a href="/bucks.html">Bucks</a></li>
         <li><a href="/breeding.html">${esc(kiddings)}</a></li>
+        <li><a href="/goat-of-many-colors.html">Goat of Many Colors</a></li>
       </ul>
     </div>
     <div>

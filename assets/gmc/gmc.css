@@ -1,0 +1,90 @@
+/* The Goat of Many Colors page (/goat-of-many-colors.html). Uses the tokens in
+   ../site.css; every class here starts with gmc- so nothing leaks either way. */
+
+.gmc .page-head { padding:48px 0 32px; }
+.gmc button { font-family:inherit; color:inherit; }
+
+.gmc-pickers { display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:stretch; }
+.gmc-pick { display:flex; align-items:center; gap:20px; min-width:0; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:2px; padding:20px 24px; cursor:pointer; }
+.gmc-pick:hover { border-color:var(--moss); }
+.gmc-cross { align-self:center; font-family:var(--serif); font-size:26px; color:var(--muted); }
+.gmc-who { display:flex; flex-direction:column; min-width:0; flex:1; overflow-wrap:anywhere; }
+.gmc-who b { font-family:var(--serif); font-weight:400; font-size:23px; line-height:1.2; }
+.gmc-who small { font-size:14px; line-height:1.35; color:var(--muted); }
+.gmc-chev { color:var(--muted); font-size:12px; }
+
+.gmc-av { position:relative; display:block; width:78px; height:78px; flex:none; border-radius:50%; overflow:hidden; background:var(--line-soft); }
+.gmc-av img { width:100%; height:100%; object-fit:cover; }
+.gmc-av img.gmc-framed { position:absolute; left:50%; top:50%; height:auto; max-width:none; object-fit:fill; }
+
+.gmc-link { background:none; border:0; border-bottom:1px solid #C9BFA9; border-radius:0; padding:0 0 2px; cursor:pointer; color:var(--moss-ink) !important; }
+.gmc-shuffle { text-align:right; margin:10px 0 0; }
+.gmc-shuffle .gmc-link { font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+.gmc-warning { color:var(--rust); font-size:14px; margin:10px 0 0; }
+.gmc .rule-head { margin:36px 0 20px; }
+
+.gmc-map { position:relative; height:clamp(360px,38vw,460px); margin:0 -1px; }
+.gmc-map button { position:absolute; display:block; overflow:hidden; container-type:size; padding:0; border:0; margin:0; background:var(--dark); cursor:pointer; text-align:left; outline-offset:-4px; border:1px solid var(--paper); }
+.gmc .gmc-map button { color:#fff; }
+.gmc-map img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--focus,50%) 25%; }
+/* Narrow tiles pull the face toward the middle; very wide ones keep the ears in. */
+@container (aspect-ratio < 4/5) { .gmc-map img { object-position:var(--portrait,50%) 25%; } }
+@container (aspect-ratio > 3/2) { .gmc-map img { object-position:var(--focus,50%) 4%; } }
+.gmc-map button::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#000000c7 0%,#0000005c 26%,transparent 55%); }
+.gmc-tile { position:absolute; z-index:1; inset:auto 0 0; display:block; padding:clamp(8px,5cqw,22px); line-height:1.15; text-shadow:0 1px 6px #0009; }
+.gmc-tile b { display:block; font-family:var(--serif); font-weight:500; font-size:clamp(18px,11cqw,46px); }
+.gmc-tile span { display:block; font-size:clamp(12px,6cqw,19px); font-weight:600; }
+.gmc-map button.gmc-small .gmc-tile span { display:none; }
+.gmc-map button.gmc-small .gmc-tile { padding:6px; }
+.gmc-tag { position:absolute; z-index:1; top:8px; left:8px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; background:#000000a6; padding:3px 7px; border-radius:2px; }
+.gmc-ai { font-size:13px; color:var(--body); margin:10px 0 24px; }
+
+.gmc-odds { display:flex; flex-direction:column; gap:1px; background:var(--line); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.gmc-odds button { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 20px; align-items:baseline; background:var(--card); border:0; padding:16px 22px; cursor:pointer; text-align:left; outline-offset:-3px; }
+.gmc-odds button:hover { background:#fff; }
+.gmc-odds b { font-family:var(--serif); font-weight:400; font-size:21px; }
+.gmc-odds em { font-family:var(--serif); font-style:normal; font-size:21px; color:var(--moss-ink); }
+.gmc-odds small { grid-column:1/-1; font-size:14px; color:var(--muted); }
+
+.gmc-how { margin-top:28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:6px 0; }
+.gmc-how summary { cursor:pointer; padding:12px 0; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; }
+.gmc-how p { font-size:15px; color:var(--body); margin:0 0 14px; max-width:70ch; }
+.gmc-how h3 { font-family:var(--serif); font-weight:400; font-size:20px; margin:4px 0 2px; }
+.gmc-back { margin:24px 0 0; }
+.gmc-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+.gmc-dialog { width:min(540px,94%); max-height:90dvh; padding:0; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:2px; overscroll-behavior:contain; }
+.gmc-dialog::backdrop { background:#1e1b16a6; }
+body:has(.gmc-dialog[open]) { overflow:hidden; }
+.gmc-head { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--card); padding:12px 12px 10px 24px; border-bottom:1px solid var(--line); }
+.gmc-head h2 { font-family:var(--serif); font-weight:400; font-size:25px; line-height:1.2; }
+.gmc-head button { width:44px; height:44px; flex:none; background:none; border:0; font-size:26px; cursor:pointer; color:var(--muted); }
+.gmc-body { padding:18px 24px 24px; font-size:15px; }
+.gmc-body > p { margin:10px 0; color:var(--body); }
+.gmc-body > img { width:100%; max-height:45dvh; object-fit:contain; background:var(--line-soft); }
+.gmc-body table { width:100%; border-collapse:collapse; font-size:14px; text-align:left; margin-top:14px; }
+.gmc-body caption { text-align:left; font-family:var(--serif); font-size:18px; padding-bottom:4px; }
+.gmc-body th, .gmc-body td { border-bottom:1px solid var(--line); padding:7px 4px; }
+.gmc-body th:last-child, .gmc-body td:last-child { text-align:right; }
+.gmc-list { display:flex; flex-direction:column; }
+.gmc-row { display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--line); }
+.gmc-row > button { flex:1; min-width:0; display:flex; align-items:center; gap:14px; background:none; border:0; padding:12px 0; cursor:pointer; text-align:left; }
+.gmc-row > button:disabled { cursor:default; opacity:.6; }
+.gmc-row .gmc-av { width:56px; height:56px; }
+.gmc-row a { font-size:12px; flex:none; padding:12px 0 12px 8px; }
+
+@media (max-width:640px) {
+  .gmc .page-head { padding:36px 0 24px; }
+  .gmc-pickers { grid-template-columns:1fr 1fr; gap:8px; }
+  .gmc-cross { display:none; }
+  .gmc-pick { flex-direction:column; align-items:flex-start; gap:8px; padding:14px; position:relative; }
+  .gmc-pick .gmc-av { width:56px; height:56px; }
+  .gmc-pick .gmc-who { flex:none; }
+  .gmc-who b { font-size:20px; }
+  .gmc-who small { font-size:13px; }
+  .gmc-chev { position:absolute; top:14px; right:14px; }
+  .gmc-map { height:390px; }
+  .gmc-odds button { padding:14px 16px; }
+  .gmc-body { padding:16px 16px 20px; }
+  .gmc-head { padding-left:16px; }
+}
